@@ -1,6 +1,7 @@
 import re
 import itertools
 import warnings
+from typing import TypeVar
 
 from svdsuite.parse import Parser
 from svdsuite.model.parse import (
@@ -51,8 +52,9 @@ from svdsuite.resolve.exception import (
 )
 from svdsuite.model.type_alias import ParsedDimablePeripheralTypes, IntermediateDimablePeripheralTypes
 
+T = TypeVar("T")
 
-def or_if_none[T](a: None | T, b: None | T) -> None | T:
+def or_if_none(a: None | T, b: None | T) -> None | T:
     return a if a is not None else b
 
 

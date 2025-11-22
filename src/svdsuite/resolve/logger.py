@@ -1,5 +1,7 @@
 import itertools
-from typing import Any, Callable
+from typing import Any, Callable, TypeVar
+
+R = TypeVar("R")
 
 from svdsuite.resolve.graph import ResolverGraph
 from svdsuite.resolve.graph_elements import ElementNode
@@ -17,7 +19,7 @@ class ResolverLogger:
             self._html_generator = HTMLGenerator(self._resolver_logging_file_path)
 
     @staticmethod
-    def _only_execute_if_logging_is_active[R](method: Callable[..., R]) -> Callable[..., R | None]:
+    def _only_execute_if_logging_is_active(method: Callable[..., R]) -> Callable[..., R | None]:
         def wrapper(self: "ResolverLogger", *args: Any, **kwargs: Any) -> R | None:
             if self._resolver_logging_file_path is None:  # pylint: disable=protected-access
                 return None
